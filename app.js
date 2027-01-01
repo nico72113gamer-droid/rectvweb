@@ -116,10 +116,12 @@ async function pollChat() {
     (data.messages||[]).forEach(m=>{addChatMessage(m);window.lastChatId=m.id;});
     $("chat-note").textContent="Be kind and respectful in chat.";
     $("chat-status").lastChild.textContent=" Connected";
+    $("chat-username").disabled=false;
     $("chat-input").disabled=false;
     $("chat-send").disabled=false;
   } catch {
     $("chat-status").lastChild.textContent=" Waiting for server";
+    $("chat-username").disabled=true;
     $("chat-input").disabled=true;
     $("chat-send").disabled=true;
   }
