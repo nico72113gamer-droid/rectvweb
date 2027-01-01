@@ -14,7 +14,10 @@ let queue = [];
 let currentIndex = 0;
 let adminToken = null;
 let chatName = null;
+let lastChatId = 0;
+let chatPollInFlight = false;
 let pollTimer = null;
+let chatTimer = null;
 let toastTimer = null;
 
 async function request(path, options = {}) {
@@ -111,19 +114,29 @@ function addChatMessage(message) {
   row.append(name,body);$("chat-messages").append(row);$("chat-messages").scrollTop=$("chat-messages").scrollHeight;
 }
 async function pollChat() {
+  if (chatPollInFlight) return;
+  chatPollInFlight = true;
   try {
-    const data=await request(API.chat+"?after="+encodeURIComponent(window.lastChatId||""));
-    (data.messages||[]).forEach(m=>{addChatMessage(m);window.lastChatId=m.id;});
-    $("chat-note").textContent="Be kind and respectful in chat.";
-    $("chat-status").lastChild.textContent=" Connected";
-    $("chat-username").disabled=false;
-    $("chat-input").disabled=false;
-    $("chat-send").disabled=false;
-  } catch {
-    $("chat-status").lastChild.textContent=" Waiting for server";
-    $("chat-username").disabled=true;
-    $("chat-input").disabled=true;
-    $("chat-send").disabled=true;
+    const data = await request(API.chat + "?after=" + encodeURIComponent(lastChatId));
+    const messages = Array.isArray(data.messages) ? data.messages : [];
+    messages.forEach(message => {
+      addChatMessage(message);
+      const messageId = Number(message.id);
+      if (Number.isFinite(messageId)) lastChatId = Math.max(lastChatId, messageId);
+    });
+    $("chat-note").textContent = "Be kind and respectful in chat.";
+    $("chat-status").lastChild.textContent = " Connected";
+    $("chat-username").disabled = false;
+    $("chat-input").disabled = false;
+    $("chat-send").disabled = false;
+  } catch (error) {
+    $("chat-status").lastChild.textContent = " Disconnected";
+    $("chat-note").textContent = "Chat could not connect: " + (error.message || "Check the Rec TV server.");
+    $("chat-username").disabled = true;
+    $("chat-input").disabled = true;
+    $("chat-send").disabled = true;
+  } finally {
+    chatPollInFlight = false;
   }
 }
 $("chat-form").addEventListener("submit",async event=>{
@@ -166,7 +179,9 @@ $("save-queue").addEventListener("click",async()=>{
   catch(e){notify(e.message);}
 });
 async function start() {
-  await loadState();await pollChat();
-  pollTimer=setInterval(()=>{loadState();pollChat();},10000);
+  await loadState();
+  await pollChat();
+  pollTimer = setInterval(loadState, 10000);
+  chatTimer = setInterval(pollChat, 3000);
 }
 start();
