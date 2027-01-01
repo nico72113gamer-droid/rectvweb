@@ -1,6 +1,6 @@
 /* Rec TV frontend. Set API_BASE after deploying your backend.
    No PIN, uploaded video, queue or chat data is stored in browser storage. */
-const API_BASE = ""; // Example: https://api.example.com
+const API_BASE = "https://rectvservers.nico72113gamer.workers.dev";
 const API = {
   state: "/api/rec-tv/state",
   adminLogin: "/api/rec-tv/admin/login",
