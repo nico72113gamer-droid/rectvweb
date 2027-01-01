@@ -115,7 +115,9 @@ async function pollChat() {
     const data=await request(API.chat+"?after="+encodeURIComponent(window.lastChatId||""));
     (data.messages||[]).forEach(m=>{addChatMessage(m);window.lastChatId=m.id;});
     $("chat-note").textContent="Be kind and respectful in chat.";
-    $("chat-status");
+    $("chat-status").lastChild.textContent=" Connected";
+    $("chat-input").disabled=false;
+    $("chat-send").disabled=false;
   } catch {
     $("chat-status").lastChild.textContent=" Waiting for server";
     $("chat-input").disabled=true;
