@@ -31,7 +31,8 @@
       <div class="chat-heading"><div><div class="eyebrow">COMMUNITY</div><h2>Live chat</h2></div><span class="chat-status"><i></i> Connected soon</span></div>
       <div id="chat-messages" class="chat-messages"><div class="chat-empty">Welcome to Rec TV chat. Join the conversation when the server is connected.</div></div>
       <form id="chat-form" class="chat-form">
-        <input id="chat-input" maxlength="500" placeholder="Write a message…" autocomplete="off" disabled>
+        <input id="chat-username" class="chat-username" type="text" maxlength="32" placeholder="Enter your username" aria-label="Chat username" autocomplete="nickname" required disabled>
+        <input id="chat-input" maxlength="500" placeholder="Write a message…" aria-label="Chat message" autocomplete="off" required disabled>
         <button class="button" type="submit" disabled id="chat-send">Send</button>
       </form>
       <p class="chat-note" id="chat-note">Chat will be available when a server is connected.</p>
