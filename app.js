@@ -95,8 +95,10 @@ async function loadState() {
     $("viewer-count").textContent=state.viewerCount??"—";
     renderQueue();
     if(state.currentVideoId){const serverIndex=queue.findIndex(v=>v.id===state.currentVideoId);if(serverIndex>=0)currentIndex=serverIndex;}
-    if(queue.length && (!player.src || player.ended || !player.currentSrc))playCurrent();
-    if(!queue.length)playCurrent();
+    if(queue.length) {
+      const desired=queue[currentIndex];
+      if(!player.src || player.ended || !player.currentSrc || !player.src.endsWith("/media/"+encodeURIComponent(desired.id))) playCurrent();
+    } else playCurrent();
   } catch(e) {
     $("chat-note").textContent="Waiting for the Rec TV server connection.";
   }
@@ -114,7 +116,11 @@ async function pollChat() {
     (data.messages||[]).forEach(m=>{addChatMessage(m);window.lastChatId=m.id;});
     $("chat-note").textContent="Be kind and respectful in chat.";
     $("chat-status");
-  } catch {}
+  } catch {
+    $("chat-status").lastChild.textContent=" Waiting for server";
+    $("chat-input").disabled=true;
+    $("chat-send").disabled=true;
+  }
 }
 $("chat-form").addEventListener("submit",async event=>{
   event.preventDefault();const input=$("chat-input");const text=input.value.trim();if(!text)return;
