@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>Rec TV — Live</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">REC</span><span>TV</span></a>
+    <div class="top-actions"><span class="live-pill"><i></i> LIVE</span><button id="admin-open" class="button button-quiet">Admin</button></div>
+  </header>
+  <main class="layout">
+    <section class="watch-column">
+      <div class="player-wrap">
+        <video id="player" controls autoplay playsinline></video>
+        <div id="player-empty" class="player-empty"><div class="play-symbol">▶</div><h2>Rec TV is getting ready</h2><p>Connect your server and add videos from the admin panel to start the channel.</p></div>
+      </div>
+      <div class="now-playing">
+        <div><div class="eyebrow">NOW PLAYING</div><h1 id="now-title">Waiting for the channel</h1><p id="now-subtitle">The next video will appear here.</p></div>
+        <div class="viewer-count"><strong id="viewer-count">—</strong><span>WATCHING</span></div>
+      </div>
+      <section class="schedule-card">
+        <div class="section-heading"><div><div class="eyebrow">UP NEXT</div><h2>Channel queue</h2></div><span id="queue-count" class="muted">0 videos</span></div>
+        <ol id="public-queue" class="public-queue"><li class="empty-row">The channel queue is empty.</li></ol>
+      </section>
+    </section>
+    <aside class="chat-card">
+      <div class="chat-heading"><div><div class="eyebrow">COMMUNITY</div><h2>Live chat</h2></div><span class="chat-status"><i></i> Connected soon</span></div>
+      <div id="chat-messages" class="chat-messages"><div class="chat-empty">Welcome to Rec TV chat. Join the conversation when the server is connected.</div></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" maxlength="500" placeholder="Write a message…" autocomplete="off" disabled>
+        <button class="button" type="submit" disabled id="chat-send">Send</button>
+      </form>
+      <p class="chat-note" id="chat-note">Chat will be available when a server is connected.</p>
+    </aside>
+  </main>
+
+  <dialog id="admin-dialog" class="dialog">
+    <div class="dialog-head"><div><div class="eyebrow">CHANNEL CONTROL</div><h2>Admin access</h2></div><button class="icon-button" data-close aria-label="Close">✕</button></div>
+    <form id="pin-form" class="pin-form"><label for="admin-pin">Enter your admin PIN</label><input id="admin-pin" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" type="password" placeholder="Numeric PIN" required><button class="button" type="submit">Unlock admin</button><p id="pin-error" class="form-message"></p></form>
+    <section id="admin-panel" hidden>
+      <div class="admin-toolbar"><h3>Manage videos</h3><button id="logout" class="button button-quiet">Lock panel</button></div>
+      <form id="upload-form" class="upload-box"><label for="video-files">Upload videos</label><input id="video-files" type="file" accept="video/*" multiple><button class="button" type="submit">Upload selected videos</button><p class="muted">Files are sent to your server. Upload limits depend on your server and storage provider.</p><p id="upload-message" class="form-message"></p></form>
+      <div class="section-heading admin-queue-heading"><h3>Queue order</h3><button id="save-queue" class="button button-small">Save queue</button></div>
+      <ol id="admin-queue" class="admin-queue"><li class="empty-row">No videos uploaded yet.</li></ol>
+      <p class="muted">Use the arrows to reorder videos. Changes are saved to the server.</p>
+    </section>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
