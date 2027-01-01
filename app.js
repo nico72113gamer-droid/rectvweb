@@ -125,10 +125,19 @@ async function pollChat() {
   }
 }
 $("chat-form").addEventListener("submit",async event=>{
-  event.preventDefault();const input=$("chat-input");const text=input.value.trim();if(!text)return;
-  if(!chatName){const name=prompt("Choose a chat name:");if(!name||!name.trim())return;chatName=name.trim().slice(0,32);}
-  try {await request(API.chat,{method:"POST",body:JSON.stringify({name:chatName,text})});input.value="";await pollChat();}
-  catch(e){notify(e.message);}
+  event.preventDefault();
+  const input=$("chat-input");
+  const nameInput=$("chat-username");
+  const text=input.value.trim();
+  const name=nameInput.value.trim();
+  if(!name){notify("Enter your username before chatting.");nameInput.focus();return;}
+  if(!text){input.focus();return;}
+  chatName=name.slice(0,32);
+  try {
+    await request(API.chat,{method:"POST",body:JSON.stringify({name:chatName,text})});
+    input.value="";
+    await pollChat();
+  } catch(e){notify(e.message);}
 });
 $("admin-open").addEventListener("click",()=>{$("admin-dialog").showModal();$("admin-pin").focus();});
 $("admin-dialog").querySelector("[data-close]").addEventListener("click",()=>$("admin-dialog").close());
